@@ -1,0 +1,38 @@
+@page "/todoitems"
+@rendermode InteractiveServer
+@using Microsoft.AspNetCore.Components.Web
+@using Microsoft.EntityFrameworkCore
+@using Microsoft.AspNetCore.Components.QuickGrid
+@using ToDoList.Models
+@using TodoList.Data
+@implements IAsyncDisposable
+@inject IDbContextFactory<TodoList.Data.ToDoListContext> DbFactory
+
+<PageTitle>TodoItems</PageTitle>
+
+<h1>TodoItems</h1>
+
+<input type="search" @bind="titleFilter" @bind:event="oninput" />
+
+<p>
+    <a href="todoitems/create">Create New</a>
+</p>
+<div>
+<QuickGrid Class="table" Items="FilteredTasks" pagination="pagination">
+    <PropertyColumn Property="todoitem => todoitem.Title" Sortable= "true" />
+    <PropertyColumn Property="todoitem => todoitem.Description" />
+    <PropertyColumn Property="todoitem => todoitem.CreatedAt" />
+    <PropertyColumn Property="todoitem => todoitem.IsDone" />
+    <PropertyColumn Property="todoitem => todoitem.Urgent" />
+
+    <TemplateColumn Context="todoitem">
+        <a href="@($"todoitems/edit?id={todoitem.Id}")">Edit</a> |
+        <a href="@($"todoitems/details?id={todoitem.Id}")">Details</a> |
+        <a href="@($"todoitems/delete?id={todoitem.Id}")">Delete</a>
+    </TemplateColumn>
+</QuickGrid>
+</div>
+<Paginator State="pagination" />
+@code {
+    
+}

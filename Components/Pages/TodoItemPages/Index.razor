@@ -1,0 +1,69 @@
+﻿@page "/todo"
+@rendermode InteractiveServer
+@using ToDoList.Models
+@using TodoList.Data
+@using Microsoft.EntityFrameworkCore
+@using Microsoft.AspNetCore.Components.QuickGrid
+@inject IDbContextFactory<TodoList.Data.ToDoListContext> DbFactory
+<PageTitle>Todo</PageTitle>
+
+<div class="index-page">
+  <h1 class="index-title">Todos</h1>
+
+  <div class="index-card">
+    <div class="new-item-row">
+      <input class="new-item-input" placeholder="What tasks are we doing today??" @bind="newTodo" />
+          <input class="new-item-desc" placeholder="Description" @bind="newDescription" />
+      <button class="btn-add" @onclick="AddTodo">Add</button>
+    </div>
+
+    <ul class="todo-list">
+    @foreach (var todo in PagedTodos)
+    {
+        <li @key="todo.Id" class="todo-item @(todo.IsDone ? "done" : "")">
+            <label class="checkbox-wrap" for="@($"chk-{todo.Id}")">
+                <input id="@($"chk-{todo.Id}")" type="checkbox" checked="@todo.IsDone" @onchange="async e => await ToggleIsDone(todo, e)" />
+                <span class="custom-check" aria-hidden="true"></span>
+            </label>
+
+            <input class="todo-title" @bind="todo.Title" @onblur="async () => await SaveTodo(todo)" />
+            <input class="todo-desc" @bind="todo.Description" @onblur="async () => await SaveTodo(todo)" />
+            <input type="checkbox" checked="@todo.Urgent" @onchange="async e => await ToggleUrgent(todo, e)" title="Urgent" />
+
+            <button class="remove" @onclick="() => RemoveTodo(todo)"></button>
+        </li>
+    }
+</ul>
+
+<div class="pagination-controls">
+    <button @onclick="PrevPage" disabled="@(currentPage == 1)">Vorige</button>
+    <span>Pagina @currentPage van @totalPages</span>
+    <button @onclick="NextPage" disabled="@(currentPage == totalPages)">Volgende</button>
+</div>
+
+    <div class="todo-footer">
+      <div class="left">
+        <span class="items-left">@todos.Count(t => !t.IsDone) items left</span>
+      </div>
+
+      <div class="center">
+        <div class="btn-group">
+          <button class="btn-filter" @onclick="ShowAll">All</button>
+          <button class="btn-filter" @onclick="ShowActiveTasks" disabled="@(todos.All(todo => todo.IsDone))">Active</button>
+          <button class="btn-filter" @onclick="ShowCompleted" disabled="@(todos.All(todo => !todo.IsDone))">Completed</button>
+        </div>
+      </div>
+
+      <div class="right">
+          <button class="btn-clear" @onclick="async () => await RemoveActiveTasks()">Clear Completed</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+@code {
+ 
+}
+
+
