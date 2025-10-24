@@ -15,32 +15,32 @@
     <div class="col-md-4">
         <EditForm method="post" Model="TodoItem" OnValidSubmit="AddTodoItem" FormName="create" Enhance>
             <DataAnnotationsValidator />
-            <ValidationSummary class="text-danger" role="alert"/>
+            <ValidationSummary class="text-danger" role="alert" />
             <div class="mb-3">
-                <label for="title" class="form-label">Title:</label> 
-                <InputText id="title" @bind-Value="TodoItem.Title" class="form-control" /> 
-                <ValidationMessage For="() => TodoItem.Title" class="text-danger" /> 
-            </div>        
-            <div class="mb-3">
-                <label for="description" class="form-label">Description:</label> 
-                <InputText id="description" @bind-Value="TodoItem.Description" class="form-control" /> 
-                <ValidationMessage For="() => TodoItem.Description" class="text-danger" /> 
-            </div>        
-            <div class="mb-3">
-                <label for="createdat" class="form-label">CreatedAt:</label> 
-                <InputDate id="createdat" @bind-Value="TodoItem.CreatedAt" class="form-control" /> 
-                <ValidationMessage For="() => TodoItem.CreatedAt" class="text-danger" /> 
-            </div>        
-            <div class="mb-3">
-                <label for="isdone" class="form-label">IsDone:</label> 
-                <InputCheckbox id="isdone" @bind-Value="TodoItem.IsDone" class="form-check-input" /> 
-                <ValidationMessage For="() => TodoItem.IsDone" class="text-danger" /> 
+                <label for="title" class="form-label">Title:</label>
+                <InputText id="title" @bind-Value="TodoItem.Title" class="form-control" />
+                <ValidationMessage For="() => TodoItem.Title" class="text-danger" />
             </div>
             <div class="mb-3">
-                <label for="urgent" class="form-label">Urgent:</label> 
-               <InputCheckbox id="urgent" @bind-Value="TodoItem.Urgent" class="form-check-input" /> 
-               <ValidationMessage For="() => TodoItem.Urgent" class="text-danger" /> 
-            </div>        
+                <label for="description" class="form-label">Description:</label>
+                <InputText id="description" @bind-Value="TodoItem.Description" class="form-control" />
+                <ValidationMessage For="() => TodoItem.Description" class="text-danger" />
+            </div>
+            <div class="mb-3">
+                <label for="createdat" class="form-label">CreatedAt:</label>
+                <InputDate id="createdat" @bind-Value="TodoItem.CreatedAt" class="form-control" />
+                <ValidationMessage For="() => TodoItem.CreatedAt" class="text-danger" />
+            </div>
+            <div class="mb-3">
+                <label for="isdone" class="form-label">IsDone:</label>
+                <InputCheckbox id="isdone" @bind-Value="TodoItem.IsDone" class="form-check-input" />
+                <ValidationMessage For="() => TodoItem.IsDone" class="text-danger" />
+            </div>
+            <div class="mb-3">
+                <label for="urgent" class="form-label">Urgent:</label>
+                <InputCheckbox id="urgent" @bind-Value="TodoItem.Urgent" class="form-check-input" />
+                <ValidationMessage For="() => TodoItem.Urgent" class="text-danger" />
+            </div>
             <button type="submit" class="btn btn-primary">Create</button>
         </EditForm>
     </div>

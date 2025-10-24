@@ -21,15 +21,15 @@ namespace TodoList.Components.Pages.TodoItemPages
 
         public PaginationState pagination = new PaginationState { ItemsPerPage = 5 };
 
- 
+
         protected override async Task OnInitializedAsync()
         {
-             using var db = await DbFactory.CreateDbContextAsync();
-             todos = await db.TodoItem
-             .AsNoTracking()
-            .OrderByDescending(t => t.Urgent)
-            .ThenBy(t => t.CreatedAt)
-            .ToListAsync();
+            using var db = await DbFactory.CreateDbContextAsync();
+            todos = await db.TodoItem
+            .AsNoTracking()
+           .OrderByDescending(t => t.Urgent)
+           .ThenBy(t => t.CreatedAt)
+           .ToListAsync();
         }
 
         public async Task AddTodo()
@@ -83,7 +83,7 @@ namespace TodoList.Components.Pages.TodoItemPages
             if (e.Value is bool value)
             {
                 todo.IsDone = value;
-               
+
                 await SaveTodo(todo);
                 EnsureValidCurrentPage();
             }
@@ -96,21 +96,21 @@ namespace TodoList.Components.Pages.TodoItemPages
                 todo.Urgent = value;
                 if (todo.Urgent == true)
                 {
-                   
-                   
+
+
                 }
                 await SaveTodo(todo);
                 ReorderTodos();
                 EnsureValidCurrentPage();
             }
         }
-private void ReorderTodos()
-{
+        private void ReorderTodos()
+        {
             todos = todos
                 .OrderByDescending(t => t.Urgent)
                 .ThenBy(t => t.CreatedAt)
         .ToList();
-}
+        }
 
         private async Task SaveTodo(TodoItem todo)
         {
@@ -124,7 +124,7 @@ private void ReorderTodos()
             showOnlyCompleted = true;
             showOnlyActive = false;
             currentPage = 1;
-                EnsureValidCurrentPage();
+            EnsureValidCurrentPage();
         }
 
         public void ShowAll()
@@ -132,7 +132,7 @@ private void ReorderTodos()
             showOnlyCompleted = false;
             showOnlyActive = false;
             currentPage = 1;
-                EnsureValidCurrentPage();
+            EnsureValidCurrentPage();
         }
 
         public void ShowActiveTasks()
@@ -140,25 +140,25 @@ private void ReorderTodos()
             showOnlyCompleted = false;
             showOnlyActive = true;
             currentPage = 1;
-                EnsureValidCurrentPage();
+            EnsureValidCurrentPage();
         }
-         public int currentPage = 1;
+        public int currentPage = 1;
         public int pageSize = 5;
 
-     public List<TodoItem> FilteredTodos =>
-    (showOnlyCompleted ? todos.Where(t => t.IsDone) :
-    showOnlyActive ? todos.Where(t => !t.IsDone) : todos).ToList();
+        public List<TodoItem> FilteredTodos =>
+       (showOnlyCompleted ? todos.Where(t => t.IsDone) :
+       showOnlyActive ? todos.Where(t => !t.IsDone) : todos).ToList();
 
 
-   
+
         public IEnumerable<TodoItem> PagedTodos =>
     FilteredTodos
         .Skip((currentPage - 1) * pageSize)
         .Take(pageSize)
         .ToList();
 
-      public int totalPages =>
-    Math.Max(1, (int)Math.Ceiling((double)FilteredTodos.Count() / pageSize));
+        public int totalPages =>
+      Math.Max(1, (int)Math.Ceiling((double)FilteredTodos.Count() / pageSize));
 
 
         public void NextPage()
@@ -173,15 +173,15 @@ private void ReorderTodos()
                 currentPage--;
         }
 
-            private void EnsureValidCurrentPage()
-            {
-                 if (totalPages == 0)
-                 currentPage = 1;
-                else if (currentPage > totalPages)
-                 currentPage = totalPages;
-            }
+        private void EnsureValidCurrentPage()
+        {
+            if (totalPages == 0)
+                currentPage = 1;
+            else if (currentPage > totalPages)
+                currentPage = totalPages;
+        }
 
-            
+
     }
-    
+
 }
