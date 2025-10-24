@@ -26,42 +26,42 @@ public class SeedData
         context.TodoItem.AddRange(
             new ToDoList.Models.TodoItem
             {
-                Title = "Mad Max",
+                Title = "flying",
                 CreatedAt = new DateTime(1979, 4, 12),
-                Description = "Sci-fi (Cyberpunk)",
+                Description = "try to reach the sky",
                 IsDone = true,
                 Urgent = false,
             },
             new TodoItem
             {
-                Title = "The Road Warrior",
+                Title = "programming",
                 CreatedAt = new DateTime(1981, 12, 24),
-                Description = "Sci-fi (Cyberpunk)",
+                Description = "making blazor apps",
                 IsDone = false,
                 Urgent = true,
             },
             new TodoItem
             {
-                Title = "Mad Max Beyond Thunderdome",
+                Title = "watching a movie",
                 CreatedAt = new DateTime(1985, 5, 1),
-                Description = "Sci-fi (Cyberpunk)",
+                Description = "watch the newest spiderman movie",
                 IsDone = false,
                 Urgent = true,
             },
             new TodoItem
             {
-                Title = "Mad Max Fury Road",
+                Title = "running",
                 CreatedAt = new DateTime(2015, 5, 15),
-                Description = "Sci-fi (Cyberpunk)",
+                Description = "get that exercise in!",
                 IsDone = false,
                 Urgent = false,
             },
             new TodoItem
             {
-                Title = "The Book of Boba Fett",
+                Title = "reading",
                 CreatedAt = new DateTime(2021, 12, 29),
-                Description = "Sci-fi (Star Wars)",
-                IsDone = false,
+                Description = "read before the childeren",
+                IsDone = true,
                 Urgent = true,
             }
         );
