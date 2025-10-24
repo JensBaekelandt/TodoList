@@ -21,6 +21,23 @@ namespace TodoList.Components.Pages.TodoItemPages
 
         public PaginationState pagination = new PaginationState { ItemsPerPage = 5 };
 
+        public int currentPage = 1;
+        public int pageSize = 5;
+
+        public List<TodoItem> FilteredTodos =>
+       (showOnlyCompleted ? todos.Where(t => t.IsDone) :
+       showOnlyActive ? todos.Where(t => !t.IsDone) : todos).ToList();
+
+
+
+        public IEnumerable<TodoItem> PagedTodos =>
+    FilteredTodos
+        .Skip((currentPage - 1) * pageSize)
+        .Take(pageSize)
+        .ToList();
+
+        public int totalPages =>
+      Math.Max(1, (int)Math.Ceiling((double)FilteredTodos.Count() / pageSize));
 
         protected override async Task OnInitializedAsync()
         {
@@ -142,24 +159,6 @@ namespace TodoList.Components.Pages.TodoItemPages
             currentPage = 1;
             EnsureValidCurrentPage();
         }
-        public int currentPage = 1;
-        public int pageSize = 5;
-
-        public List<TodoItem> FilteredTodos =>
-       (showOnlyCompleted ? todos.Where(t => t.IsDone) :
-       showOnlyActive ? todos.Where(t => !t.IsDone) : todos).ToList();
-
-
-
-        public IEnumerable<TodoItem> PagedTodos =>
-    FilteredTodos
-        .Skip((currentPage - 1) * pageSize)
-        .Take(pageSize)
-        .ToList();
-
-        public int totalPages =>
-      Math.Max(1, (int)Math.Ceiling((double)FilteredTodos.Count() / pageSize));
-
 
         public void NextPage()
         {
