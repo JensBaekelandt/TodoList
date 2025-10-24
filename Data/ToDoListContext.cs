@@ -8,7 +8,7 @@ namespace TodoList.Data
 {
     public class ToDoListContext : DbContext
     {
-        public ToDoListContext (DbContextOptions<ToDoListContext> options)
+        public ToDoListContext(DbContextOptions<ToDoListContext> options)
             : base(options)
         {
         }
