@@ -20,7 +20,7 @@ else
         <div class="col-md-4">
             <EditForm method="post" Model="TodoItem" OnValidSubmit="UpdateTodoItem" FormName="edit" Enhance>
                 <DataAnnotationsValidator />
-                <ValidationSummary role="alert"/>
+                <ValidationSummary role="alert" />
                 <input type="hidden" name="TodoItem.Id" value="@TodoItem.Id" />
                 <div class="mb-3">
                     <label for="title" class="form-label">Title:</label>
@@ -42,7 +42,7 @@ else
                     <InputCheckbox id="isdone" @bind-Value="TodoItem.IsDone" class="form-check-input" />
                     <ValidationMessage For="() => TodoItem.IsDone" class="text-danger" />
                 </div>
-                 <div class="mb-3">
+                <div class="mb-3">
                     <label for="urgent" class="form-label">Urgent:</label>
                     <InputCheckbox id="urgent" @bind-Value="TodoItem.Urgent" class="form-check-input" />
                     <ValidationMessage For="() => TodoItem.Urgent" class="text-danger" />

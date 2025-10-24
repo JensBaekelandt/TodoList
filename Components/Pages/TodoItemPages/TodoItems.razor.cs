@@ -12,13 +12,13 @@ namespace TodoList.Components.Pages.TodoItemPages
         protected override void OnInitialized()
         {
             context = DbFactory.CreateDbContext();
-        
+
         }
 
-     public async ValueTask DisposeAsync() => await context.DisposeAsync();
+        public async ValueTask DisposeAsync() => await context.DisposeAsync();
 
 
-        public IQueryable<TodoItem> FilteredTasks => 
+        public IQueryable<TodoItem> FilteredTasks =>
         context.TodoItem.Where(m => m.Title!.Contains(titleFilter));
 
         public PaginationState pagination = new PaginationState { ItemsPerPage = 10 };
