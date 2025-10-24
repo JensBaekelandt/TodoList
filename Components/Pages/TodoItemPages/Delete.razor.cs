@@ -25,13 +25,14 @@ namespace TodoList.Components.Pages.TodoItemPages
         private async Task DeleteTodoItem()
         {
             using var context = DbFactory.CreateDbContext();
-            context.TodoItem.Remove(todoitem!);
-            await context.SaveChangesAsync();
-            NavigationManager.NavigateTo("/todoitems");
+            if (todoitem != null)
+            {
+                context.TodoItem.Remove(todoitem);
+                await context.SaveChangesAsync();
+                NavigationManager.NavigateTo("/todoitems");
+            }
         }
-        private async Task Cancel()
-        {
-            NavigationManager.NavigateTo("/todoitems");
-        }
+
+
     }
 }
