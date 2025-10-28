@@ -10,7 +10,7 @@ using TodoList.Data;
 
 namespace TodoList.Migrations
 {
-    [DbContext(typeof(ToDoListContext))]
+    [DbContext(typeof(TodoListDbContext))]
     partial class ToDoListContextModelSnapshot : ModelSnapshot
     {
         protected override void BuildModel(ModelBuilder modelBuilder)

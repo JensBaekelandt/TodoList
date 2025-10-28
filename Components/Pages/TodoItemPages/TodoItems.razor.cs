@@ -6,7 +6,7 @@ namespace TodoList.Components.Pages.TodoItemPages
 {
     public partial class TodoItems : ComponentBase
     {
-        public ToDoListContext context = default!;
+        public TodoListDbContext context = default!;
         public string titleFilter = string.Empty;
 
         protected override void OnInitialized()

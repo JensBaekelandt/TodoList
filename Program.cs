@@ -6,7 +6,7 @@ using TodoList.Data;
 
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddDbContextFactory<ToDoListContext>(options =>
+builder.Services.AddDbContextFactory<TodoListDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("ToDoListContext") ?? throw new InvalidOperationException("Connection string 'ToDoListContext' not found.")));
 
 builder.Services.AddQuickGridEntityFrameworkAdapter();

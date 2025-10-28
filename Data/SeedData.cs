@@ -8,9 +8,9 @@ public class SeedData
 {
     public static void Initialize(IServiceProvider serviceProvider)
     {
-        using var context = new ToDoListContext(
+        using var context = new TodoListDbContext(
             serviceProvider.GetRequiredService<
-                DbContextOptions<ToDoListContext>>());
+                DbContextOptions<TodoListDbContext>>());
 
         if (context == null || context.TodoItem == null)
         {

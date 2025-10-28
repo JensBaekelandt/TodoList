@@ -6,9 +6,9 @@ using Microsoft.EntityFrameworkCore;
 using ToDoList.Models;
 namespace TodoList.Data
 {
-    public class ToDoListContext : DbContext
+    public class TodoListDbContext : DbContext
     {
-        public ToDoListContext(DbContextOptions<ToDoListContext> options)
+        public TodoListDbContext(DbContextOptions<TodoListDbContext> options)
             : base(options)
         {
         }

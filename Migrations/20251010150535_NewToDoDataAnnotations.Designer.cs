@@ -11,7 +11,7 @@ using TodoList.Data;
 
 namespace TodoList.Migrations
 {
-    [DbContext(typeof(ToDoListContext))]
+    [DbContext(typeof(TodoListDbContext))]
     [Migration("20251010150535_NewToDoDataAnnotations")]
     partial class NewToDoDataAnnotations
     {
