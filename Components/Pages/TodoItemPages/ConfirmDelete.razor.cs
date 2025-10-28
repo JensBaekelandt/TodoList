@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Components;
 using Microsoft.EntityFrameworkCore;
-using ToDoList.Models;
+using TodoList.Models;
 
 namespace TodoList.Components.Pages.TodoItemPages
 {

@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Components;
-using ToDoList.Models;
+using TodoList.Models;
 
 namespace TodoList.Components.Pages.TodoItemPages
 {

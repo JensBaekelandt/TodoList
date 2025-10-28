@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.Components;
-using ToDoList.Models;
+using TodoList.Models;
 using TodoList.Data;
 using Microsoft.AspNetCore.Components.QuickGrid;
 namespace TodoList.Components.Pages.TodoItemPages

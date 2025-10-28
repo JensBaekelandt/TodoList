@@ -1,9 +1,9 @@
 ﻿@page "/todo"
 @rendermode InteractiveServer
-@using ToDoList.Models
-@using TodoList.Data
-@using Microsoft.EntityFrameworkCore
 @using Microsoft.AspNetCore.Components.QuickGrid
+@using Microsoft.EntityFrameworkCore
+@using TodoList.Data
+@using TodoList.Models
 @inject IDbContextFactory<TodoList.Data.TodoListDbContext> DbFactory
 <PageTitle>Todo</PageTitle>
 

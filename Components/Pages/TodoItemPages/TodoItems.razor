@@ -1,10 +1,10 @@
 @page "/todoitems"
 @rendermode InteractiveServer
+@using Microsoft.AspNetCore.Components.QuickGrid
 @using Microsoft.AspNetCore.Components.Web
 @using Microsoft.EntityFrameworkCore
-@using Microsoft.AspNetCore.Components.QuickGrid
-@using ToDoList.Models
 @using TodoList.Data
+@using TodoList.Models
 @implements IAsyncDisposable
 @inject IDbContextFactory<TodoList.Data.TodoListDbContext> DbFactory
 

@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.EntityFrameworkCore;
-using ToDoList.Models;
+using TodoList.Models;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.JSInterop;
 
